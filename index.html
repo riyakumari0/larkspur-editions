@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Editions · The Arcadia Edition</title>
+<meta name="claude:search" content="An editorial product release page for a made-up team workspace called Larkspur, styled like an art book. Each chapter opens on a full-screen public-domain painting with a huge white title, then tears into cream paper with serif headlines and a working demo: a chat assistant, a self-writing doc, a drag-and-drop board, a chart, a flow runner, a theme editor, a phone and code tabs. Similar to a seasonal launch edition or changelog page.">
+<meta name="description" content="The Arcadia Edition: 32 updates to Larkspur, a made-up workspace for small teams. A frontend showcase in plain HTML, CSS and JavaScript.">
+<meta name="theme-color" content="#1d1c18">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&display=swap">
+<link rel="preload" as="image" href="art/hero.jpg">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Larkspur Editions, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><g fill="currentColor"><circle cx="16" cy="6.5" r="4.6"/><circle cx="10.2" cy="14" r="3.6"/><circle cx="21.8" cy="14" r="3.6"/><circle cx="11.6" cy="21.6" r="2.7"/><circle cx="20.4" cy="21.6" r="2.7"/></g></svg>
+    <b>Larkspur Editions</b><span>Winter ’26</span>
+  </a>
+  <div class="ed" id="ed">
+    <button class="nav-btn" id="edBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="edMenu">Editions
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="ed-menu" id="edMenu" role="menu" hidden>
+      <a class="ed-item" role="menuitem" href="#top"><span class="ed-swatch" style="--sw:url(art/hero.jpg)"></span><span><b>Winter ’26</b><small>The Arcadia Edition</small></span><em>Current</em></a>
+      <button class="ed-item" role="menuitem" type="button" data-ed="Summer ’26"><span class="ed-swatch" style="--sw:url(art/tex-lilies.jpg)"></span><span><b>Summer ’26</b><small>The Harbour Edition</small></span></button>
+      <button class="ed-item" role="menuitem" type="button" data-ed="Winter ’25"><span class="ed-swatch" style="--sw:url(art/tex-thief.jpg)"></span><span><b>Winter ’25</b><small>The Lantern Edition</small></span></button>
+      <button class="ed-item" role="menuitem" type="button" data-ed="Summer ’25"><span class="ed-swatch" style="--sw:url(art/tex-almond.jpg)"></span><span><b>Summer ’25</b><small>The Orchard Edition</small></span></button>
+    </div>
+  </div>
+  <button class="nav-btn search-btn" id="searchBtn" type="button" aria-label="Search all updates"><span>Search</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="nav-end">
+    <button class="nav-btn nav-all" id="allBtn" type="button">All <span data-stat="total">32</span> updates</button>
+    <a class="pill" href="#notify">Get notified</a>
+  </div>
+</header>
+
+<aside class="rail" id="rail" aria-label="Chapters">
+  <a class="rail-title" id="railTitle" href="#top">The<br>Arcadia<br>Edition</a>
+  <div class="rail-low" id="railLow">
+    <ol class="rail-list" id="railList"></ol>
+    <p class="rail-foot">© 2026 Larkspur, a made-up company<br><a href="#credits">Painting credits</a></p>
+  </div>
+</aside>
+
+<div class="chap" id="chap">
+  <button class="chap-btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapSheet"><em id="chapNum">I</em><span id="chapName">Assistant</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <ol class="chap-sheet" id="chapSheet" hidden></ol>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" data-tone="dark">
+    <div class="hero-media" id="heroMedia"><img src="art/hero.jpg" alt="Thomas Cole, The Arcadian or Pastoral State, 1834: shepherds and a temple in a green valley below a mountain" fetchpriority="high"></div>
+    <div class="hero-shade"></div>
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+    <div class="hero-lines" aria-hidden="true"></div>
+
+    <div class="float f1" data-depth="18" aria-hidden="true">
+      <span class="f-av">L</span><span><b>Standup posted</b><small>3 updates from yesterday · 9:02</small></span>
+    </div>
+    <div class="float f2" data-depth="-26" aria-hidden="true">
+      <span class="f-check"></span><span><b>Fix Safari export</b></span><em class="f-done">Done</em>
+    </div>
+    <div class="float f3" data-depth="30" aria-hidden="true">
+      <span class="f-prompt">Summarise this week for the team</span><span class="send"></span>
+    </div>
+    <div class="float f4" data-depth="-16" aria-hidden="true">
+      <small>Tasks finished this week</small><b>128 <i>↗ 12%</i></b>
+    </div>
+
+    <div class="hero-box" id="heroBox">
+      <h1>The Arcadia Edition</h1>
+      <p class="hero-tag">A calmer way to work.<br><span data-stat="total">32</span> updates for small teams.</p>
+      <ol class="hero-index" id="heroIndex">
+        <li><a href="#assistant">Assistant<em>I</em></a></li>
+        <li><a href="#docs">Docs<em>II</em></a></li>
+        <li><a href="#tasks">Tasks<em>III</em></a></li>
+        <li><a href="#insights">Insights<em>IV</em></a></li>
+        <li><a href="#automations">Automations<em>V</em></a></li>
+        <li><a href="#spaces">Spaces<em>VI</em></a></li>
+        <li><a href="#mobile">Mobile<em>VII</em></a></li>
+        <li><a href="#developer">Developer<em>VIII</em></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- I. Assistant -->
+  <section class="cover" id="assistant" data-tone="dark" data-n="I" data-name="Assistant">
+    <div class="cover-media"><img src="art/assistant.jpg" alt="Raphael, The School of Athens, 1511: philosophers gathered under a vaulted hall" loading="lazy" style="--pos:50% 45%"></div>
+    <div class="cover-in">
+      <h2 class="cover-word">Assistant</h2>
+      <p class="cover-line"><span class="cap">L</span>ark, an AI teammate that knows your whole workspace.</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">A</span>nswers, on demand</h3>
+    <div class="feat" data-reveal data-feat="Answers with sources" data-try="chatStage"></div>
+    <div class="stage tex-thief" id="chatStage" data-reveal>
+      <div class="chat ui" id="chat">
+        <div class="chat-bar"><span class="avatar">L</span><b>Lark</b><span class="chat-status">Online</span></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <form class="prompt" id="chatForm" autocomplete="off">
+          <label class="sr" for="chatInput">Message Lark</label>
+          <input id="chatInput" type="text" placeholder="Ask Lark or type /">
+          <button type="submit" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5.5 9.5L10 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </div>
+    </div>
+    <h3 class="swash swash-2" data-reveal><span class="cap">P</span>rompts, worth sharing</h3>
+    <div class="feat" data-reveal data-feat="Prompt library" data-try="cloud"></div>
+    <div class="cloud" id="cloud" aria-label="Saved prompts. Choose one to run it in the chat above."></div>
+    <div class="more" data-more="assistant"></div>
+  </div>
+
+  <!-- II. Docs -->
+  <section class="cover low" id="docs" data-tone="dark" data-n="II" data-name="Docs">
+    <div class="cover-media"><img src="art/docs.jpg" alt="Antonello da Messina, Saint Jerome in his Study, about 1475: a scholar reading in a wooden study inside a stone hall" loading="lazy" style="--pos:50% 58%"></div>
+    <div class="cover-in">
+      <p class="cover-line"><span class="cap">P</span>ages that write, check and summarise themselves.</p>
+      <h2 class="cover-word">Docs</h2>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">P</span>ages that write back</h3>
+    <div class="feat" data-reveal data-feat="Live checklists" data-try="docStage"></div>
+    <div class="stage tex-willow" id="docStage" data-reveal>
+      <div class="doc ui">
+        <div class="doc-bar"><span class="dots"><i></i><i></i><i></i></span><span>Launch / Spring launch plan</span><span class="doc-live-pill">Lark is writing</span></div>
+        <div class="doc-page">
+          <h4 class="doc-title">Spring launch plan</h4>
+          <p class="doc-p">The mobile app launches on 3 March. Here is what has to happen first.</p>
+          <div class="doc-live" id="docLive"></div>
+        </div>
+      </div>
+    </div>
+    <div class="more" data-more="docs"></div>
+  </div>
+
+  <!-- III. Tasks -->
+  <section class="cover" id="tasks" data-tone="dark" data-n="III" data-name="Tasks">
+    <div class="cover-media"><img src="art/tasks.jpg" alt="Pieter Bruegel the Elder, The Tower of Babel, 1563: a vast spiral tower under construction beside a harbour" loading="lazy" style="--pos:50% 40%"></div>
+    <div class="cover-in">
+      <h2 class="cover-word">Tasks</h2>
+      <p class="cover-line"><span class="cap">B</span>ig plans, built one card at a time.</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">W</span>ork, in its place</h3>
+    <div class="feat" data-reveal data-feat="Drag anything" data-try="boardStage"></div>
+    <div class="stage tex-lilies" id="boardStage" data-reveal>
+      <div class="board-wrap">
+        <div class="board-tools"><button class="glass-btn" id="sortBtn" type="button">Smart sort</button><button class="glass-btn ghost" id="resetBtn" type="button">Reset</button><span class="board-hint">Drag a card, or focus one and use the arrow keys</span></div>
+        <div class="board" id="board">
+          <div class="col" data-col="todo"><h4>To do <span class="n"></span></h4><div class="col-list"></div></div>
+          <div class="col" data-col="doing"><h4>Doing <span class="n"></span></h4><div class="col-list"></div></div>
+          <div class="col done" data-col="done"><h4>Done <span class="n"></span></h4><div class="col-list"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="more" data-more="tasks"></div>
+  </div>
+
+  <!-- IV. Insights -->
+  <section class="cover low" id="insights" data-tone="dark" data-n="IV" data-name="Insights">
+    <div class="cover-media"><img src="art/insights.jpg" alt="Johannes Vermeer, The Art of Painting, about 1667: a painter at work in a room with a large wall map" loading="lazy" style="--pos:50% 30%"></div>
+    <div class="cover-in">
+      <p class="cover-line"><span class="cap">S</span>ee how work really moves, without a single report.</p>
+      <h2 class="cover-word">Insights</h2>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">P</span>atterns, made plain</h3>
+    <div class="feat" data-reveal data-feat="Flow chart" data-try="collage"></div>
+    <div class="collage" id="collage" data-reveal>
+      <div class="chart-card ui">
+        <div class="chart-top">
+          <div><small>Sample data · six-person team</small><h4 id="chartTitle">Tasks finished per day</h4></div>
+          <div class="seg" role="tablist" aria-label="Date range" id="rangeSeg">
+            <button type="button" role="tab" data-r="7" aria-selected="false">7 days</button>
+            <button type="button" role="tab" data-r="30" aria-selected="true">30 days</button>
+            <button type="button" role="tab" data-r="90" aria-selected="false">90 days</button>
+          </div>
+        </div>
+        <div class="fig" id="chartFig"><svg class="chart" id="chart" role="img" aria-label="Line chart of tasks finished per day"></svg><div class="tip" id="tip" hidden></div></div>
+      </div>
+      <div class="kpi ui k1" id="k1"></div>
+      <div class="kpi ui k2" id="k2"></div>
+      <div class="kpi ui k3" id="k3"></div>
+      <div class="kpi ui k4" id="k4"></div>
+    </div>
+    <div class="more" data-more="insights"></div>
+  </div>
+
+  <!-- V. Automations -->
+  <section class="cover" id="automations" data-tone="dark" data-n="V" data-name="Automations">
+    <div class="cover-media"><img src="art/automations.jpg" alt="J. M. W. Turner, Rain, Steam and Speed, 1844: a steam train rushing over a bridge through rain and mist" loading="lazy" style="--pos:60% 55%"></div>
+    <div class="cover-in">
+      <h2 class="cover-word">Automations</h2>
+      <p class="cover-line"><span class="cap">D</span>escribe it once. Lark does it every time.</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">B</span>usywork, retired</h3>
+    <div class="feat" data-reveal data-feat="Plain-words builder" data-try="flowStage"></div>
+    <div class="stage tex-almond" id="flowStage" data-reveal>
+      <div class="flow-wrap">
+        <div class="flow-head ui">
+          <p>“When a feedback form comes in, file bugs to Tasks, ideas to Docs, and answer questions in chat.”</p>
+          <button class="run" id="runFlow" type="button">Run with a sample form</button>
+        </div>
+        <div class="flow" id="flow">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+          <div class="node ui" id="nTrig"><small>Trigger</small><b>Feedback form</b><span class="node-msg" id="flowMsg">“Could boards have a calendar view?”</span></div>
+          <div class="node ui" id="nLark"><small>Lark reads it</small><b>Decide what it is</b></div>
+          <div class="outs">
+            <div class="node ui" data-kind="bug"><small>Bug</small><b>Add to Bugs board</b></div>
+            <div class="node ui" data-kind="idea"><small>Idea</small><b>Add to Ideas page</b></div>
+            <div class="node ui" data-kind="question"><small>Question</small><b>Reply in chat</b></div>
+          </div>
+        </div>
+        <ol class="flow-log ui" id="flowLog" aria-live="polite">
+          <li><time>09:12</time> Idea added to the Ideas page</li>
+          <li><time>10:47</time> Bug filed on the Bugs board</li>
+        </ol>
+      </div>
+    </div>
+    <div class="more" data-more="automations"></div>
+  </div>
+
+  <!-- VI. Spaces -->
+  <section class="cover low" id="spaces" data-tone="dark" data-n="VI" data-name="Spaces">
+    <div class="cover-media"><img src="art/spaces.jpg" alt="Hubert Robert, design for the Grande Galerie of the Louvre, 1796: a long skylit gallery hung with paintings" loading="lazy" style="--pos:50% 45%"></div>
+    <div class="cover-in">
+      <p class="cover-line"><span class="cap">E</span>very team gets its own colours, corners and pace.</p>
+      <h2 class="cover-word">Spaces</h2>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">R</span>ooms of your own</h3>
+    <div class="feat" data-reveal data-feat="Theme studio" data-try="themeStage"></div>
+    <div class="stage plain" id="themeStage" data-reveal>
+      <div class="studio">
+        <div class="controls ui">
+          <fieldset><legend>Accent</legend><div class="swatches" id="swatches"></div></fieldset>
+          <div class="c-row"><label for="radius">Corners</label><output id="radiusOut" for="radius">12px</output></div>
+          <input class="range" id="radius" type="range" min="0" max="24" step="1" value="12">
+          <fieldset><legend>Density</legend><div class="seg" id="densitySeg"><button type="button" data-v="cozy" aria-pressed="true">Cozy</button><button type="button" data-v="compact" aria-pressed="false">Compact</button></div></fieldset>
+          <fieldset><legend>Mode</legend><div class="seg" id="modeSeg"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div></fieldset>
+        </div>
+        <div class="preview">
+          <div class="app" id="app">
+            <div class="app-side"><b>Design team</b><span class="on">Board</span><span>Docs</span><span>Goals</span><span>Files</span></div>
+            <div class="app-main">
+              <div class="app-head"><h5>This sprint</h5><span class="app-btn">New task</span></div>
+              <div class="app-row"><i class="dot"></i>Widget icon set<em>Today</em></div>
+              <div class="app-row"><i class="dot"></i>Dark mode default<em>Wed</em></div>
+              <div class="app-row"><i class="dot"></i>Onboarding copy<em>Fri</em></div>
+              <div class="app-goal"><span>Sprint goal</span><b>64%</b></div>
+              <div class="app-bar"><i></i></div>
+            </div>
+          </div>
+          <div class="tokens"><button class="copy" id="copyTokens" type="button">Copy</button><pre><code id="tokens"></code></pre></div>
+        </div>
+      </div>
+    </div>
+    <div class="more" data-more="spaces"></div>
+  </div>
+
+  <!-- VII. Mobile -->
+  <section class="cover" id="mobile" data-tone="dark" data-n="VII" data-name="Mobile">
+    <div class="cover-media"><img src="art/mobile.jpg" alt="Caspar David Friedrich, Wanderer above the Sea of Fog, 1818: a man on a rocky peak looking over a sea of clouds" loading="lazy" style="--pos:50% 30%"></div>
+    <div class="cover-in">
+      <h2 class="cover-word">Mobile</h2>
+      <p class="cover-line"><span class="cap">T</span>he whole workspace in your pocket, signal or not.</p>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">E</span>verywhere, even offline</h3>
+    <div class="feat" data-reveal data-feat="Offline mode" data-try="phoneStage"></div>
+    <div class="stage fog" id="phoneStage" data-reveal>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="notch" aria-hidden="true"></div>
+          <div class="screens" id="phScreens" tabindex="0" aria-label="Phone screens, use the arrow keys to switch">
+            <div class="screen">
+              <div class="sb"><b>9:41</b><span>5G</span></div>
+              <small data-today>Today</small>
+              <h5>Today</h5>
+              <ul class="s-list"><li class="done"><i></i>Review offline sync PR</li><li><i></i>Send beta invites</li><li><i></i>Design review, 2:00 PM</li><li><i></i>Reply to Ana about pricing</li></ul>
+              <div class="s-lark"><b>Lark</b> Your afternoon is free after 3 PM. Good time for the launch email.</div>
+            </div>
+            <div class="screen">
+              <div class="sb"><b>9:41</b><span>No signal</span></div>
+              <div class="s-banner">You’re offline. 6 changes are saved on this phone.</div>
+              <h5>Launch email</h5>
+              <p class="s-doc">Larkspur now works anywhere. Read, write and check things off with no signal, and it all syncs when you’re back.<span class="caret"></span></p>
+              <div class="s-sync"><span>Waiting to sync</span><b>6</b></div>
+            </div>
+            <div class="screen s-home">
+              <div class="sb"><b>9:41</b><span>5G</span></div>
+              <div class="w-big"><div class="ring"></div><div><b>3 of 5</b><span>done today</span></div></div>
+              <div class="w-row"><div class="w-sm"><small>Next</small><b>Design review</b><span>2:00 PM</span></div><div class="w-sm w-add"><small>Quick capture</small><b>+ New task</b></div></div>
+              <div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-nav">
+          <button type="button" id="phPrev" aria-label="Previous screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="phone-dots" id="phDots"></div>
+          <button type="button" id="phNext" aria-label="Next screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="more" data-more="mobile"></div>
+  </div>
+
+  <!-- VIII. Developer -->
+  <section class="cover low" id="developer" data-tone="dark" data-n="VIII" data-name="Developer">
+    <div class="cover-media"><img src="art/developer.jpg" alt="Joseph Wright of Derby, A Philosopher Lecturing on the Orrery, about 1766: people lit by a lamp around a brass model of the solar system" loading="lazy" style="--pos:50% 40%"></div>
+    <div class="cover-in">
+      <p class="cover-line"><span class="cap">C</span>lean APIs and typed SDKs for people who build.</p>
+      <h2 class="cover-word">Developer</h2>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+  </section>
+  <div class="chapter" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">B</span>uilt for builders</h3>
+    <div class="feat" data-reveal data-feat="Typed SDKs" data-try="codeStage"></div>
+    <div class="stage orrery" id="codeStage" data-reveal>
+      <div class="code">
+        <div class="code-bar"><div class="tabs" role="tablist" aria-label="Language" id="codeTabs"></div><button class="copy" id="copyCode" type="button">Copy</button></div>
+        <pre class="code-body"><code id="codeBody"></code></pre>
+        <div class="code-run"><button class="run" id="runCode" type="button">Run</button><span class="code-status" id="codeStatus" aria-live="polite">Ready</span></div>
+        <pre class="code-out" id="codeOut" hidden></pre>
+      </div>
+    </div>
+    <div class="more" data-more="developer"></div>
+  </div>
+
+  <section class="notify chapter" id="notify" data-tone="light">
+    <h3 class="swash" data-reveal><span class="cap">B</span>e first to the next edition</h3>
+    <div class="notify-in" data-reveal>
+      <p class="notify-lede">One email when the Summer ’26 Edition goes live. Nothing else.</p>
+      <form id="notifyForm" novalidate>
+        <label class="lbl" for="email">Work email</label>
+        <div class="field"><input id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email" aria-describedby="emailErr"><button class="pill dark" type="submit">Notify me</button></div>
+        <p class="err" id="emailErr" role="alert"></p>
+        <fieldset class="chips"><legend>Chapters you care about</legend></fieldset>
+        <p class="ok" id="notifyOk" hidden></p>
+        <p class="fine">This is a demo form. Nothing is sent or stored.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="credits" data-tone="dark">
+  <div class="foot-in">
+    <div>
+      <p class="foot-big">The Arcadia Edition</p>
+      <p class="foot-note">Larkspur is a made-up product. This page is a frontend showcase built with plain HTML, CSS and JavaScript, with no frameworks.</p>
+      <p class="foot-note"><a href="https://github.com/riyakumari0">Designed and built by Riya Kumari</a></p>
+    </div>
+    <div>
+      <h3>Paintings</h3>
+      <p class="foot-note">All public domain, from Wikimedia Commons.</p>
+      <ul class="credits">
+        <li><b>Cover</b> Thomas Cole, <i>The Arcadian or Pastoral State</i>, 1834</li>
+        <li><b>I</b> Raphael, <i>The School of Athens</i>, 1511</li>
+        <li><b>II</b> Antonello da Messina, <i>Saint Jerome in his Study</i>, c. 1475</li>
+        <li><b>III</b> Pieter Bruegel the Elder, <i>The Tower of Babel</i>, 1563</li>
+        <li><b>IV</b> Johannes Vermeer, <i>The Art of Painting</i>, c. 1667</li>
+        <li><b>V</b> J. M. W. Turner, <i>Rain, Steam and Speed</i>, 1844</li>
+        <li><b>VI</b> Hubert Robert, <i>Design for the Grande Galerie</i>, 1796</li>
+        <li><b>VII</b> Caspar David Friedrich, <i>Wanderer above the Sea of Fog</i>, 1818</li>
+        <li><b>VIII</b> Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i>, c. 1766</li>
+        <li><b>Panels</b> William Morris, <i>Strawberry Thief</i> and <i>Willow Bough</i>; Claude Monet, <i>Water Lilies</i>; Vincent van Gogh, <i>Almond Blossom</i></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<dialog class="palette" id="palette" aria-label="Search updates">
+  <div class="pal-in">
+    <div class="pal-field">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.4 12.4L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="palInput" type="search" placeholder="Search 32 updates" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palList" aria-label="Search updates">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="pal-list" id="palList" role="listbox" aria-label="Matching updates"></ul>
+    <p class="pal-empty" id="palEmpty" hidden>No updates match. Try “offline” or “AI”.</p>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd class="kbd-k">⌘K</kbd> anywhere</span></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="main.js" defer></script>
+</body>
+</html>
